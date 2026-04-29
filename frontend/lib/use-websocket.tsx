@@ -5,26 +5,24 @@ export const useWebSocket = () => {
   const wsRef = useRef<WebSocket | null>(null);
 
   const initWebSocket = (canvas: Canvas) => {
-    const ws = new WebSocket("ws://localhost:8080/ws");
-    wsRef.current = ws;
+    const webSocket = new WebSocket("ws://localhost:8080/ws");
+    wsRef.current = webSocket;
 
-    ws.onopen = () => console.log("connected");
+    webSocket.onopen = () => console.log("connected");
 
-    ws.onmessage = (e) => {
-      const msg = JSON.parse(e.data);
-      // if (msg.type === "draw") {
+    webSocket.onmessage = (event) => {
+      const msg = JSON.parse(event.data);
       const path = new Path(msg.path.path, msg.path);
       canvas.add(path);
       canvas.requestRenderAll();
-      // }
     };
 
-    const onPathCreated = (e: TEvent & { path: Path }) => {
-      if (ws.readyState !== WebSocket.OPEN) return;
-      ws.send(
+    const onPathCreated = (event: TEvent & { path: Path }) => {
+      if (webSocket.readyState !== WebSocket.OPEN) return;
+      webSocket.send(
         JSON.stringify({
           type: "draw",
-          path: e.path.toObject(),
+          path: event.path.toObject(),
         }),
       );
     };

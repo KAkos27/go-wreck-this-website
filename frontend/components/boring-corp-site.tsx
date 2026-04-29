@@ -1,84 +1,53 @@
+import Image from "next/image";
 import "./boring-corp-site.css";
-
-const InnovationIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.75"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M9 18h6M10 22h4M12 2a7 7 0 0 1 7 7c0 2.8-1.6 5.1-3.5 6.5H8.5C6.6 14.1 5 11.8 5 9a7 7 0 0 1 7-7z" />
-  </svg>
-);
-
-const SynergyIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.75"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <circle cx="12" cy="12" r="2.5" />
-    <circle cx="4.5" cy="5.5" r="2" />
-    <circle cx="19.5" cy="5.5" r="2" />
-    <circle cx="4.5" cy="18.5" r="2" />
-    <circle cx="19.5" cy="18.5" r="2" />
-    <line x1="6.4" y1="6.8" x2="10.4" y2="10.6" />
-    <line x1="17.6" y1="6.8" x2="13.6" y2="10.6" />
-    <line x1="6.4" y1="17.2" x2="10.4" y2="13.4" />
-    <line x1="17.6" y1="17.2" x2="13.6" y2="13.4" />
-  </svg>
-);
-
-const ExcellenceIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.75"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-  </svg>
-);
-
-const DisruptionIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.75"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-  </svg>
-);
 
 const values = [
   {
     title: "Innovation",
-    icon: <InnovationIcon />,
+    icon: (
+      <Image
+        src="/icons/innovation-icon.svg"
+        alt="Innovation"
+        width={56}
+        height={56}
+      />
+    ),
     desc: "We continuously invest in cutting-edge research and development to deliver breakthrough enterprise solutions. Our innovation pipeline ensures your organization remains ahead of the competitive curve.",
   },
   {
     title: "Synergy",
-    icon: <SynergyIcon />,
+    icon: (
+      <Image
+        src="/icons/synergy-icon.svg"
+        alt="Synergy"
+        width={56}
+        height={56}
+      />
+    ),
     desc: "By aligning cross-functional stakeholders with integrated platforms, we unlock compounding organizational efficiencies. True synergy is the cornerstone of every engagement we deliver.",
   },
   {
     title: "Excellence",
-    icon: <ExcellenceIcon />,
+    icon: (
+      <Image
+        src="/icons/excellence-icon.svg"
+        alt="Excellence"
+        width={56}
+        height={56}
+      />
+    ),
     desc: "Our unwavering commitment to operational excellence drives every client deliverable to exceed industry benchmarks. We hold ourselves to the highest standards of quality and performance.",
   },
   {
     title: "Disruption",
-    icon: <DisruptionIcon />,
+    icon: (
+      <Image
+        src="/icons/disruption-icon.svg"
+        alt="Disruption"
+        width={56}
+        height={56}
+      />
+    ),
     desc: "We challenge legacy paradigms with bold, transformative strategies that reshape entire market verticals. Disruption is not a risk we manage — it is a capability we deliver.",
   },
 ];
@@ -135,7 +104,9 @@ const BoringCorpSite = () => {
       </nav>
 
       <section className="bcs-hero">
-        <img
+        <Image
+          width={1920}
+          height={600}
           className="bcs-hero-img"
           src="/business_web_banner_04.jpg"
           alt="Enterprise digital transformation"
